@@ -19,13 +19,8 @@ Point it at a site, describe the app in a page of plain English, and the agents 
 </p>
 
 ## Watch the demo
-
-<!--
-  VIDEO: on github.com, open this file, click the pencil (Edit), and drag your .mp4 onto the line below.
-  GitHub uploads it and puts a link like https://github.com/user-attachments/assets/... in its place.
-  Keep that link on a line of its own and the video plays right here.
-  Limit: 10 MB on a free GitHub plan, 100 MB on a paid one.
--->
+The full 18-minute recording, sped up 6×.
+https://github.com/user-attachments/assets/37e4eb97-b047-40b7-a9cc-c71c4324c112
 
 *From an empty Mac to tested page objects for a real app's login page: setup installs the tools, the agents explore the page and write a plan, I approve it, and the agents write and run the tests.*
 
