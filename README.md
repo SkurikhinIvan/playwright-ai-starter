@@ -1,6 +1,6 @@
 # playwright-ai-starter
 
-![Playwright 1.65](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
+![Playwright 1.66](https://img.shields.io/badge/Playwright-1.66-2EAD33?logo=playwright&logoColor=white)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Node 22.18+](https://img.shields.io/badge/Node-22.18%2B-5FA04E?logo=nodedotjs&logoColor=white)
 ![Claude Code and GitHub Copilot](https://img.shields.io/badge/AI%20agents-Claude%20Code%20%7C%20GitHub%20Copilot-8A63D2)

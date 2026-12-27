@@ -52,6 +52,20 @@ jobs:
       - run: npm ci
       - name: API tests against the demo site
         run: npx playwright test --project=api
+      - name: Upload blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: blob-report-api
+          path: blob-report
+          retention-days: 3
+      - name: Upload Allure results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-results-api
+          path: reports/allure-results
+          retention-days: 3
 
   test:
     name: Tests (shard ${{ matrix.shard }}/4)
@@ -61,7 +75,7 @@ jobs:
     timeout-minutes: 30
     # Official Playwright image: same browsers and fonts everywhere.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       options: --user 1001
     strategy:
       fail-fast: false
@@ -76,21 +90,21 @@ jobs:
         run: npx playwright test --shard=${{ matrix.shard }}/4
       - name: Upload blob report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: blob-report-${{ matrix.shard }}
           path: blob-report
           retention-days: 3
       - name: Upload Allure results
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: allure-results-${{ matrix.shard }}
           path: reports/allure-results
           retention-days: 3
       - name: Upload flaky-test log
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: flaky-${{ matrix.shard }}
           path: reports/flaky
@@ -98,23 +112,24 @@ jobs:
 
   report:
     name: Merge reports
-    if: ${{ !cancelled() && needs.test.result != 'skipped' }}
-    needs: test
+    # Runs after the browser shards (your site) or the demo's API tests, whichever ran.
+    if: ${{ !cancelled() && (needs.test.result != 'skipped' || needs.demo-api.result != 'skipped') }}
+    needs: [test, demo-api]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: all-blob-reports, pattern: blob-report-*, merge-multiple: true }
       - name: Merge into one HTML report
         run: npx playwright merge-reports --reporter html ./all-blob-reports
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: reports/allure-results, pattern: allure-results-*, merge-multiple: true }
       - name: Build Allure report (Allure 3, Node.js only)
         run: npx allure generate reports/allure-results --output allure-report --clean
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: html-report, path: playwright-report, retention-days: 14 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: allure-report, path: allure-report, retention-days: 14 }

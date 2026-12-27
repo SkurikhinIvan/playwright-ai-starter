@@ -1,5 +1,9 @@
-# Monthly dependency updates as pull requests. Playwright updates are grouped,
-# because the npm package, the CI Docker image tag and the agent files move together.
+# Monthly dependency updates, bundled into at most 3 pull requests:
+#  - playwright: the npm package, the CI Docker image tag (.github/workflows/playwright.yml,
+#    .devcontainer/devcontainer.json) and the agent files move together, so update those by hand
+#    in the same pull request and run `npm run agents:check`
+#  - npm: every other package
+#  - github-actions: every action used in .github/workflows
 version: 2
 updates:
   - package-ecosystem: npm
@@ -10,9 +14,12 @@ updates:
     groups:
       playwright:
         patterns: ['@playwright/*', 'playwright*']
-      lint-and-format:
-        patterns: ['eslint*', 'typescript-eslint', '@typescript-eslint/*', 'prettier', 'eslint-plugin-*']
+      npm:
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    groups:
+      github-actions:
+        patterns: ['*']

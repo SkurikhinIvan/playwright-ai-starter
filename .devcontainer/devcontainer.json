@@ -1,6 +1,6 @@
 {
   "name": "playwright-ai-starter",
-  "image": "mcr.microsoft.com/playwright:v1.65.1-noble",
+  "image": "mcr.microsoft.com/playwright:v1.66.1-noble",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
       "version": "22"

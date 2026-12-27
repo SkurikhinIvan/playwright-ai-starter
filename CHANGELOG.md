@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2
+
+- **Playwright 1.66.1**: the npm package, the CI Docker image and the dev container move together. `npm run agents:check` confirms every Playwright MCP tool the agents use still exists
+- **GitHub Actions**: `actions/upload-artifact` v7 and `actions/download-artifact` v8. The demo's API test job now uploads its results too, so every CI run merges them into a downloadable HTML report and Allure report (and the artifact actions are exercised on every run)
+- **Demo cart test**: picks a product that is in stock today, through the API, instead of always "Combination Pliers". The public demo had marked that product out of stock, which made the test fail
+- **Dependabot**: at most 3 pull requests a month: Playwright (update by hand with the CI image), all other npm packages together, all GitHub Actions together
+
 ## 0.4.1
 
 - **CI for the demo**: the demo site (Toolshop) answers GitHub's servers with a Cloudflare "verify you are human" check, so its browser tests failed on every run. For the demo, CI now runs the checks, the framework self-tests and the demo's API tests. With `TEST_ENV` set to your own site, CI runs every browser and device in 4 shards as before. The demo's browser tests still run locally with `npm run demo`
