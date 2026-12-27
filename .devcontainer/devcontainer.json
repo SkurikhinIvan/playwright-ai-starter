@@ -1,0 +1,16 @@
+{
+  "name": "playwright-ai-starter",
+  "image": "mcr.microsoft.com/playwright:v1.65.1-noble",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "postCreateCommand": "npm ci && npm run doctor",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-playwright.playwright", "dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
+    }
+  },
+  "forwardPorts": [9323]
+}

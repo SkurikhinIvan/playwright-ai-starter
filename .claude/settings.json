@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledMcpjsonServers": ["playwright-test"],
+  "permissions": {
+    "allow": [
+      "mcp__playwright-test",
+      "Bash(npx playwright test:*)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run doctor)",
+      "Bash(npm run next)",
+      "Bash(npm run links:*)",
+      "Bash(npm run page-script:*)",
+      "Bash(npm run plan:check:*)",
+      "Bash(PROBES=1 npx playwright test tests/.scratch/:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run agents:check)"
+    ],
+    "ask": ["Edit(./src/core/**)", "Edit(./playwright.config.ts)", "Edit(./knowledge/guardrails.md)"],
+    "deny": ["Read(./.env)", "Read(./.env.backup)", "Read(./.auth/**)"]
+  }
+}

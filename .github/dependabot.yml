@@ -1,0 +1,18 @@
+# Monthly dependency updates as pull requests. Playwright updates are grouped,
+# because the npm package, the CI Docker image tag and the agent files move together.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      playwright:
+        patterns: ['@playwright/*', 'playwright*']
+      lint-and-format:
+        patterns: ['eslint*', 'typescript-eslint', '@typescript-eslint/*', 'prettier', 'eslint-plugin-*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

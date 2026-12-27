@@ -1,0 +1,3 @@
+# Keep the showcase out of downloaded zips ("Download ZIP", release zips, git archive).
+# It stays visible in the repository on GitHub.
+showcase export-ignore

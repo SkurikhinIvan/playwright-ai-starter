@@ -1,0 +1,10 @@
+node_modules
+reports
+.auth
+package-lock.json
+*.md
+
+.playwright-mcp
+tools
+# Agent output kept exactly as produced
+showcase

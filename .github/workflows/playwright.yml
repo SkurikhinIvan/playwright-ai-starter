@@ -1,0 +1,99 @@
+name: Playwright tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      test_env:
+        description: Environment profile (env/<name>.env). Empty = the TEST_ENV repository variable
+        default: ''
+  schedule:
+    - cron: '17 6 * * 1-5' # weekday mornings: full run on all browsers and devices
+
+env:
+  # Which site to test: the input of a manual run, else the TEST_ENV repository variable
+  # (Settings → Secrets and variables → Actions → Variables), else the built-in demo.
+  TEST_ENV: ${{ github.event.inputs.test_env || vars.TEST_ENV || 'demo' }}
+  # Secrets for your own app go in GitHub → Settings → Secrets and variables → Actions
+  USER_EMAIL: ${{ secrets.USER_EMAIL }}
+  USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+
+jobs:
+  checks:
+    name: Lint and type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - name: Framework self-tests (helpers)
+        run: npx playwright install --with-deps chromium && npm run test:framework
+
+  test:
+    name: Tests (shard ${{ matrix.shard }}/4)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Official Playwright image: same browsers and fonts everywhere.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Run tests
+        run: npx playwright test --shard=${{ matrix.shard }}/4
+      - name: Upload blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blob-report-${{ matrix.shard }}
+          path: blob-report
+          retention-days: 3
+      - name: Upload Allure results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results-${{ matrix.shard }}
+          path: reports/allure-results
+          retention-days: 3
+      - name: Upload flaky-test log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: flaky-${{ matrix.shard }}
+          path: reports/flaky
+          retention-days: 7
+
+  report:
+    name: Merge reports
+    if: ${{ !cancelled() }}
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { path: all-blob-reports, pattern: blob-report-*, merge-multiple: true }
+      - name: Merge into one HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - uses: actions/download-artifact@v4
+        with: { path: reports/allure-results, pattern: allure-results-*, merge-multiple: true }
+      - name: Build Allure report (Allure 3, Node.js only)
+        run: npx allure generate reports/allure-results --output allure-report --clean
+      - uses: actions/upload-artifact@v4
+        with: { name: html-report, path: playwright-report, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        with: { name: allure-report, path: allure-report, retention-days: 14 }

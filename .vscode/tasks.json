@@ -1,0 +1,30 @@
+{
+  // Terminal → Run Task… shows these as one-click actions.
+  // "Check project setup" also runs automatically when the folder opens
+  // (only in a trusted folder; VS Code may also ask once to allow automatic tasks). On a new computer
+  // without Node.js it runs the full setup script, which installs everything.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Check project setup",
+      "type": "shell",
+      "command": "if command -v node >/dev/null 2>&1; then node scripts/ensure-setup.mjs; else bash setup.sh; fi",
+      "windows": {
+        "command": "if (Get-Command node -ErrorAction SilentlyContinue) { node scripts/ensure-setup.mjs } else { powershell -ExecutionPolicy Bypass -File setup.ps1 }"
+      },
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    { "label": "Run demo tests", "type": "shell", "command": "npm run demo", "problemMatcher": [] },
+    { "label": "Run my tests", "type": "shell", "command": "npm test", "problemMatcher": [] },
+    { "label": "Run smoke tests", "type": "shell", "command": "npm run test:smoke", "problemMatcher": [] },
+    { "label": "Open visual test runner", "type": "shell", "command": "npm run test:ui", "problemMatcher": [] },
+    { "label": "Open HTML report", "type": "shell", "command": "npm run report", "problemMatcher": [] },
+    { "label": "Open Allure report", "type": "shell", "command": "npm run report:allure", "problemMatcher": [] },
+    { "label": "Lighthouse audit", "type": "shell", "command": "npm run lighthouse", "problemMatcher": [] },
+    { "label": "Doctor (check setup)", "type": "shell", "command": "npm run doctor", "problemMatcher": [] },
+    { "label": "What to do next", "type": "shell", "command": "npm run next", "problemMatcher": [] },
+    { "label": "Connect my website", "type": "shell", "command": "npm run setup", "problemMatcher": [] }
+  ]
+}

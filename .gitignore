@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.backup
+.auth/
+reports/
+playwright-report/
+test-results/
+blob-report/
+.DS_Store
+
+# Snapshots the Playwright MCP server saves while agents explore
+.playwright-mcp/
+
+# Agents' temporary probe tests (only run with PROBES=1)
+tests/.scratch/
+
+# Tools downloaded by npm scripts (k6)
+tools/
