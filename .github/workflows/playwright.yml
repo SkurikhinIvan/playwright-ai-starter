@@ -106,11 +106,11 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: all-blob-reports, pattern: blob-report-*, merge-multiple: true }
       - name: Merge into one HTML report
         run: npx playwright merge-reports --reporter html ./all-blob-reports
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: reports/allure-results, pattern: allure-results-*, merge-multiple: true }
       - name: Build Allure report (Allure 3, Node.js only)
         run: npx allure generate reports/allure-results --output allure-report --clean
