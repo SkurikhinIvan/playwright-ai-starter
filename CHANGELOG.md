@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- **CI for the demo**: the demo site (Toolshop) answers GitHub's servers with a Cloudflare "verify you are human" check, so its browser tests failed on every run. For the demo, CI now runs the checks, the framework self-tests and the demo's API tests. With `TEST_ENV` set to your own site, CI runs every browser and device in 4 shards as before. The demo's browser tests still run locally with `npm run demo`
+- The scheduled full run is now weekly (Monday mornings) instead of every weekday
+
 ## 0.4.0
 
 - **Apps under a path**: paste the full address of your app in `npm run setup` (for example `https://example.com/portal`). It saves `BASE_URL` plus `START_PATH=/portal`; the seed test, starter tests, doctor, `npm run links` and `npm run record` start there, and the agents stay under it

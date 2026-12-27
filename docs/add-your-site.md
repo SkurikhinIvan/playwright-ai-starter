@@ -73,8 +73,9 @@ If your app has a login, explore the login page first: it sets up "log in once" 
 The workflow in `.github/workflows/playwright.yml` runs on every push and pull request. For your own app:
 
 1. Add `USER_EMAIL` and `USER_PASSWORD` under GitHub → Settings → Secrets and variables → Actions → **Secrets**.
-2. Add `TEST_ENV` (your profile name, for example `dev`) under the same page → **Variables**. Without it, CI tests the built-in demo, not your site.
-3. Every run starts with a line like `▶ Testing environment "dev": https://...`, so you can see in the log which site was tested.
+2. Add `TEST_ENV` (your profile name, for example `dev`) under the same page → **Variables**. Without it, CI tests the built-in demo, not your site, and for the demo it only runs the API tests (see below).
+3. With `TEST_ENV` set, CI runs every browser and device in 4 parallel shards, plus a full run every Monday morning.
+4. Every run starts with a line like `▶ Testing environment "dev": https://...`, so you can see in the log which site was tested.
 
 ## Tips
 

@@ -34,7 +34,7 @@ Some sites (including the public Toolshop demo) use Cloudflare or similar bot pr
 This is not a bug in your app or your test, and the framework does not try to get around it. Options:
 
 - **Your own app:** ask your team to allowlist test traffic (CI IP addresses or a header) on test environments, or test a staging copy without bot protection.
-- **The demo:** wait a while and run it again. The check usually goes away by itself.
+- **The demo:** wait a while and run it again. The check usually goes away by itself. On GitHub's servers it doesn't, which is why CI runs only the demo's API tests.
 
 `npm run doctor` warns when a site answers with a bot check.
 

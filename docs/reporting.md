@@ -71,4 +71,6 @@ Lighthouse scores vary from run to run (network, CPU). Treat a single low score 
 
 ## CI
 
-The GitHub Actions workflow runs the suite in 4 parallel shards, then merges them into **one** HTML report and **one** Allure report, both downloadable from the run's Artifacts section.
+For your own site (`TEST_ENV` set as a repository variable), the GitHub Actions workflow runs the suite in 4 parallel shards, then merges them into **one** HTML report and **one** Allure report, both downloadable from the run's Artifacts section.
+
+For the built-in demo, CI runs only the lint and type checks, the framework self-tests and the demo's API tests. The demo site shows GitHub's servers a "verify you are human" check, so its browser tests run on your own computer (`npm run demo`).

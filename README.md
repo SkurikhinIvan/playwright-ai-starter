@@ -205,7 +205,7 @@ All 39 commands, grouped the same way as in `package.json`: [docs/commands.md](d
 | **Site health** | Broken link and image checker that stops when the site starts refusing requests |
 | **Recording** | `npm run record` plus an agent that turns the recording into project code |
 | **Local apps** | Set `WEB_SERVER_COMMAND` and tests start your app first |
-| **CI** | GitHub Actions in the official Playwright image, 4 shards, merged HTML and Allure reports |
+| **CI** | GitHub Actions in the official Playwright image, 4 shards, merged HTML and Allure reports ([details](docs/reporting.md#ci)) |
 | **Code quality** | Strict TypeScript, ESLint rules for test code, Prettier, pre-commit hooks |
 | **AI layer** | 5 agents, 7 commands, knowledge folder, guardrails, for Claude Code and GitHub Copilot |
 

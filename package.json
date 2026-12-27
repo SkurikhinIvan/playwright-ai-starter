@@ -1,6 +1,6 @@
 {
   "name": "playwright-ai-starter",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Playwright + TypeScript test automation starter with AI agents, mobile emulation, Allure and Lighthouse",
   "scripts": {
     "// ---- 1. GET STARTED ----": "# setup = connect your website | doctor = check that everything works | next = what to do next",
